@@ -1,5 +1,8 @@
 # SMB v2.0 on Amazon SageMaker
 
+Read the [v4 model card](MODEL_CARD.md) for the intended use, how to interpret
+the scores, and the results from the development cohort.
+
 This repository documents the inputs and outputs of the SMB v2.0
 Marketplace model. OS refers to overall survival; TTNT refers to time to next
 treatment or death. The repository contains documentation, synthetic examples,
