@@ -11,9 +11,10 @@ of two outcomes.
 
 ## How to read a prediction
 
-**Within the same task and model version, a smaller SageMaker score means
-higher risk of an earlier event.** For example, an OS score of 100 ranks a
-patient at higher risk than an OS score of 200. Neither value tells you how
+Compare scores across patients for the same task and model version.
+**A smaller score means higher risk of an earlier event.** For example, the
+model ranks a patient with an OS score of 100 at higher risk of earlier death
+than a patient with an OS score of 200. Neither value tells you how
 many days a patient will live or the probability of surviving to a given date.
 OS and TTNT have separate scales. [Response fields and examples](README.md#output-format)
 
@@ -29,7 +30,9 @@ gastrointestinal cancers.
 
 Send one uncompressed TAR archive per patient and task. Include a usable
 electronic health record and only information available by the observation
-cutoff. Pathology slides and CT studies are optional. The model can return a
+cutoff. Missing records or incorrect dates can change a patient's score. For
+example, a lab result recorded with the wrong date can fall outside the cutoff.
+Pathology slides and CT studies are optional. The model can return a
 score even when it skips an image because its date or file is missing.
 [Patient data requirements](README.md#patient-data-formats)
 
@@ -37,7 +40,9 @@ Release v4 supports real-time endpoints and Batch Transform on
 `ml.g5.2xlarge` and `ml.g6.2xlarge`. Use Batch Transform for large imaging
 requests. AWS completed technical validation of the v4 package. The public
 walkthrough lets you check your setup by reproducing eight OS scores recorded
-with v3 for two patients with lung adenocarcinoma.
+with v3 for two patients with lung adenocarcinoma. These checks do not establish
+how well the model ranks patients at new clinical sites or in prospective use,
+when predictions are made before outcomes are known.
 [Public walkthrough](PUBLIC_DATA_WALKTHROUGH.md) ·
 [Recorded responses](examples/public_multimodal/reference-run/README.md) ·
 [Product support](SUPPORT.md)
