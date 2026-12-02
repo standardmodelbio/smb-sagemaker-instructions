@@ -887,13 +887,13 @@ the public patients' expected scores. Your main preparation steps are:
    Transform configuration and require one matching response per archive.
    Retain input checksums and the package version before scaling up.
 
-Use the [clinical table reference](README.md#ehr) for filenames, column types,
+Use the [clinical table reference](MODEL_CARD.md#ehr) for filenames, column types,
 and required fields. It covers the walkthrough's demographics and diagnosis
 tables, plus optional clinical history such as labs, treatment, and notes.
 Include `patient_characteristics.parquet` for each patient and dated clinical
-or image events at or before the cutoff. The same README documents the
-[slide metadata](README.md#pathology-whole-slide-images) and
-[CT metadata](README.md#ct-and-other-radiology-data).
+or image events at or before the cutoff. The model card documents the
+[slide metadata](MODEL_CARD.md#pathology-whole-slide-images) and
+[CT metadata](MODEL_CARD.md#ct-and-other-radiology-data).
 
 The default example runs OS only to keep the job small. To try time to next
 treatment or death, create a new run folder and add `"--task", "ttnt"` to the
@@ -904,7 +904,7 @@ Do not compare OS and TTNT scores as if they share a time scale.
 
 Use streaming Batch Transform for these slides. Keep `SplitType="None"`,
 `MaxPayloadInMB=0`, and `MaxConcurrentTransforms=1`. Check the
-[input limits](README.md#batch-transform) before using larger inputs.
+[input limits](MODEL_CARD.md#batch-transform) before using larger inputs.
 Prepare and upload archives as files rather than loading multi-gigabyte TARs
 into memory.
 

@@ -12,7 +12,7 @@ The notebook uses the request index to count and verify your responses.
 ## 1. Prepare each patient's clinical tables
 
 Create a separate directory for each patient. Map source fields to the
-[clinical schema](README.md#ehr). Use one patient ID consistently in the
+[clinical schema](MODEL_CARD.md#ehr). Use one patient ID consistently in the
 clinical tables, DICOM headers, and manifest. Keep the mapping from this ID to
 your source records in your own system.
 
@@ -153,7 +153,7 @@ patient identity from its pixels. It does not know your date origin, source
 series' expected slice count, or whether a result was available at the cutoff.
 Verify those against your source system before running inference. It also
 does not guarantee that the model will select every supplied image. The
-[imaging schema](README.md#pathology-whole-slide-images) explains preprocessing
+[imaging schema](MODEL_CARD.md#pathology-whole-slide-images) explains preprocessing
 and supported formats. This helper expects self-contained slide files and
 CT directories organized exactly as above.
 

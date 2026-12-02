@@ -1,7 +1,7 @@
 # SMB v2.0 on Amazon SageMaker
 
-Read the [v4 model card](MODEL_CARD.md) for the intended use, how to interpret
-the scores, and the results from the development cohort.
+Read the [v4 model card](MODEL_CARD.md) for the intended use, input requirements,
+and guidance on interpreting scores.
 
 This repository documents the inputs and outputs of the SMB v2.0
 Marketplace model. OS refers to overall survival; TTNT refers to time to next
@@ -21,11 +21,11 @@ explains how to prepare your own patient data.
 
 - [Run the public multimodal notebook](public_multimodal_walkthrough.ipynb)
 - [Read the step-by-step walkthrough](PUBLIC_DATA_WALKTHROUGH.md)
-- [Request format and options](#requestjson-schema)
-- [Patient data formats](#patient-data-formats)
-- [Real-time inference](#real-time-inference)
-- [Batch Transform](#batch-transform)
-- [Output format](#output-format)
+- [Request format and options](MODEL_CARD.md#requestjson-schema)
+- [Patient data formats](MODEL_CARD.md#patient-data-formats)
+- [Real-time inference](MODEL_CARD.md#real-time-inference)
+- [Batch Transform](MODEL_CARD.md#batch-transform)
+- [Output format](MODEL_CARD.md#output-format)
 - [Optional synthetic endpoint example](sagemaker_quickstart.ipynb)
 
 ## Notebook setup
